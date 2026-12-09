@@ -126,5 +126,14 @@ resource "aws_observabilityadmin_telemetry_rule_for_organization" "observability
       telemetry_type         = rule.value.telemetry_type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

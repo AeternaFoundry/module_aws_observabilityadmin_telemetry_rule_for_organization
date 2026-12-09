@@ -59,6 +59,10 @@ Optional:
         - selection_criteria (optional)
         - telemetry_source_types (optional)
         - telemetry_type (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -135,6 +139,11 @@ EOT
       telemetry_source_types = optional(list(string))
       telemetry_type         = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
